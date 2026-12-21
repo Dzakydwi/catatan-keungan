@@ -1,7 +1,8 @@
-// src/App.jsx (Versi Iterasi 1 — Fondasi Awal)
+// src/App.jsx (PR #1 — Integrasi TransactionForm + TransactionList)
 import { useState, useEffect } from 'react';
 import './App.css';
 import TransactionForm from './components/TransactionForm';
+import TransactionList from './components/TransactionList';
 
 const STORAGE_KEY = 'catatan-keuangan-data';
 
@@ -38,6 +39,10 @@ function App() {
     setTransactions([...transactions, newTransaction]);
   };
 
+  const handleDeleteTransaction = (id) => {
+    setTransactions(transactions.filter((tx) => tx.id !== id));
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -50,7 +55,13 @@ function App() {
         <TransactionForm onAddTransaction={handleAddTransaction} />
       </section>
 
-      <p>Total transaksi tersimpan di localStorage: {transactions.length}</p>
+      <section className="kartu">
+        <h2>Riwayat Transaksi</h2>
+        <TransactionList
+          transactions={transactions}
+          onDeleteTransaction={handleDeleteTransaction}
+        />
+      </section>
     </div>
   );
 }
