@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import TransactionForm from './components/TransactionForm';
 import TransactionList from './components/TransactionList';
+import SummaryCards from './components/SummaryCards';
 
 const STORAGE_KEY = 'catatan-keuangan-data';
 
@@ -49,6 +50,8 @@ function App() {
         <h1>Catatan Keuangan Pribadi</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow &amp; Vercel</p>
       </header>
+
+      <SummaryCards transactions={transactions} />
 
       <section className="kartu">
         <h2>Tambah Transaksi Baru</h2>
