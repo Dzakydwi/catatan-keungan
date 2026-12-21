@@ -10,15 +10,36 @@ const formatRupiah = (angka) =>
 
 function TransactionList({ transactions, onDeleteTransaction }) {
   const [filter, setFilter] = useState('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const kataKunci = searchQuery.trim().toLowerCase();
 
   const filteredTransactions = transactions.filter((tx) => {
-    if (filter === 'Pemasukan') return tx.type === 'Pemasukan';
-    if (filter === 'Pengeluaran') return tx.type === 'Pengeluaran';
-    return true;
+    const cocokJenis =
+      filter === 'Semua' ||
+      (filter === 'Pemasukan' && tx.type === 'Pemasukan') ||
+      (filter === 'Pengeluaran' && tx.type === 'Pengeluaran');
+
+    const cocokCari =
+      kataKunci === '' ||
+      tx.title.toLowerCase().includes(kataKunci) ||
+      tx.category.toLowerCase().includes(kataKunci);
+
+    return cocokJenis && cocokCari;
   });
 
   return (
     <div>
+      <div className="baris" style={{ marginBottom: '12px' }}>
+        <input
+          className="input"
+          type="text"
+          placeholder="Cari keterangan atau kategori transaksi..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+      </div>
+
       <div className="baris" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <div className="baris">
           {['Semua', 'Pemasukan', 'Pengeluaran'].map((jenis) => (
