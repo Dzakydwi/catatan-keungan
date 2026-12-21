@@ -1,4 +1,3 @@
-// src/App.jsx (PR #1 — Integrasi TransactionForm + TransactionList)
 import { useState, useEffect } from 'react';
 import './App.css';
 import TransactionForm from './components/TransactionForm';
@@ -47,7 +46,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Catatan Keuangan Pribadi</h1>
+        <h1>Catatan Keuangan Harian</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow &amp; Vercel</p>
       </header>
 
